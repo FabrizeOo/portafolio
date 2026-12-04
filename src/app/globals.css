@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* La paleta vive aquí: tinta fría, papel cálido, un solo acento. */
+@theme {
+  --color-ink: #07080b;
+  --color-ink-2: #0d0f14;
+  --color-ink-3: #14171e;
+  --color-paper: #ece6dc;
+  --color-paper-dim: #a9a49b;
+  --color-paper-faint: #8f8a83;
+  --color-line: rgb(236 230 220 / 0.1);
+  --color-accent: #ff8a3d;
+  --color-accent-ink: #1a0d04;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: rgb(236 230 220 / 0.25) var(--color-ink);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Tipografía */
+.serif-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-paper-dim);
+}
+.hud {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-weight: 600;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  text-wrap: balance;
+}
+
+/* Botones: píldoras */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.btn-ghost {
+  border: 1px solid rgb(236 230 220 / 0.18);
+  color: var(--color-paper);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: #ff9d5c;
+  }
+  .btn-ghost:hover {
+    border-color: rgb(236 230 220 / 0.45);
+    background: rgb(236 230 220 / 0.04);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--color-paper-dim);
+  white-space: nowrap;
+}
+
+/* Tarjeta: grafito neutro con un brillo interno tenue */
+.card {
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+/* Etapas fijadas */
+.stage {
+  position: relative;
+}
+.stage__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Revelados: visibles sin JavaScript */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrada del hero (CSS, sin esperar a React) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.rise {
+  animation: rise 1.1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0) * 1ms + 120ms);
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 138 61 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(255 138 61 / 0);
+  }
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--color-accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Imagen del reel con margen para desplazarse dentro del marco */
+.reel__img {
+  will-change: transform;
+}
+
+/* Barra de lenguajes */
+.lang-seg {
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js .lang-bar:not(.is-in) .lang-seg {
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rise {
+    animation: none;
+  }
+  .status-dot,
+  .caret {
+    animation: none;
+  }
+  .lang-seg {
+    transition: none;
+  }
+  .js .lang-bar:not(.is-in) .lang-seg {
+    transform: none;
+  }
+}
+
+/* Paleta de comandos */
+.cmdk-group [cmdk-group-heading] {
+  padding: 0.75rem 0.75rem 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-paper-faint);
 }

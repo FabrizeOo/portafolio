@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fabrizio León — Portafolio
 
-## Getting Started
+Portafolio personal de **Fabrizio León**, estudiante de Ingeniería de Sistemas e Informática (UTP, Lima) y full-stack developer.
 
-First, run the development server:
+## Qué tiene
+
+- **Hero con WebGL2**: curvas de nivel animadas (un mapa topográfico) que se elevan bajo el puntero. Se pausa fuera de pantalla y respeta `prefers-reduced-motion`.
+- **Trayectoria como git-graph**: al hacer scroll, una rama se dibuja sola de 2021 a 2026, enciende cada commit y abre ramas de feature que vuelven a fusionarse. Horizontal en escritorio, vertical en móvil.
+- **Carrusel de proyectos fijado**: el scroll vertical desliza capturas reales de los sitios publicados, con enlace a la demo y al código.
+- **Terminal interactiva**: escribe `whoami`, `stack`, `proyectos`, `seguridad` o `contacto` (con historial ↑↓ y autocompletado con Tab).
+- **Paleta de comandos** con `⌘K` / `Ctrl+K` (cmdk): navegar, abrir WhatsApp, copiar el correo, descargar el CV.
+- **Datos reales de GitHub**: lenguajes por bytes y últimos pushes, leídos de la API y regenerados una vez al día (`'use cache'` + `cacheLife('days')`), con una instantánea de respaldo si la API falla.
+- **Seguridad**: CSP, HSTS, `X-Frame-Options`, `Permissions-Policy` y más en `next.config.ts`.
+- **Accesibilidad**: auditado con axe-core (WCAG 2.2 AA) en escritorio y móvil, navegación por teclado, enlace "Saltar al contenido".
+
+## Stack
+
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · Lenis · cmdk · Sonner · lucide-react · WebGL2 · Playwright + axe-core
+
+## Desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000. En desarrollo se usa la instantánea de GitHub para no gastar el límite de la API; usa `GITHUB_LIVE=1 npm run dev` para datos en vivo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editar el contenido
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todo el texto (proyectos, trayectoria, stack, contacto) está en [`src/content.ts`](src/content.ts). La paleta y las fuentes están en el bloque `@theme` de [`src/app/globals.css`](src/app/globals.css).
 
-## Learn More
+Para actualizar las capturas de los proyectos:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+node scripts/capture.mjs
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verificación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build && npm start      # en otra terminal:
+node scripts/a11y.mjs http://localhost:3000
+```
 
-## Deploy on Vercel
+## Despliegue en Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Importa este repositorio en https://vercel.com/new (detecta Next.js solo, sin configuración).
+2. Opcional: añade la variable `GITHUB_TOKEN` (un token sin permisos especiales) para subir el límite de la API de GitHub, y `NEXT_PUBLIC_SITE_URL` si usas un dominio propio.

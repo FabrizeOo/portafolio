@@ -296,3 +296,26 @@ body {
   text-transform: uppercase;
   color: var(--color-paper-faint);
 }
+
+/* Enlaces del pie: la línea crece desde la izquierda al pasar el puntero */
+.foot-link {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-paper-dim);
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 3px) / 0 1px no-repeat;
+  transition:
+    background-size 0.35s var(--ease-out-expo),
+    color 0.2s ease;
+}
+.foot-link:hover,
+.foot-link:focus-visible {
+  color: var(--color-paper);
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot-link {
+    transition: color 0.2s ease;
+  }
+}

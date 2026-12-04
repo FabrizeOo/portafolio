@@ -1,9 +1,9 @@
 'use client';
 // Contacto: canales directos y el nombre a todo el ancho como cierre.
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Copy, FileDown, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Copy, FileDown, Mail } from 'lucide-react';
 import { toast } from 'sonner';
-import { closing, contact, whatsappHref } from '@/content';
+import { closing, contact, nav, site, whatsappHref } from '@/content';
 import ContourField from './ContourField';
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './icons';
 
@@ -109,15 +109,78 @@ export default function Contact({ year }: { year: number }) {
           </div>
         </div>
 
-        <div className="mt-24 md:mt-32" aria-hidden="true">
-          <span ref={word} className="display inline-block whitespace-nowrap text-[12vw] leading-[0.8] tracking-[-0.045em] text-paper">
-            {closing.wordmark}
-          </span>
-        </div>
+        <footer className="mt-24 border-t border-line pt-12 text-sm md:mt-32">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="font-display text-lg font-semibold tracking-[-0.02em] text-paper">Fabrizio León</p>
+              <p className="mt-2 max-w-xs leading-relaxed text-paper-dim">
+                {site.role} en {site.city}.
+              </p>
+            </div>
+            <nav aria-label="Secciones" className="lg:col-span-2">
+              <p className="text-paper-faint">Secciones</p>
+              <ul className="mt-3 space-y-1">
+                {nav.map((n) => (
+                  <li key={n.id}>
+                    <a href={`#${n.id}`} className="foot-link">
+                      {n.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="lg:col-span-3">
+              <p className="text-paper-faint">Contacto</p>
+              <ul className="mt-3 space-y-1">
+                <li>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="foot-link">
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${contact.email}`} className="foot-link">
+                    Correo
+                  </a>
+                </li>
+                <li>
+                  <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="foot-link">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={contact.github} target="_blank" rel="noopener noreferrer" className="foot-link">
+                    GitHub
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="lg:col-span-2">
+              <p className="text-paper-faint">Más</p>
+              <ul className="mt-3 space-y-1">
+                <li>
+                  <a href={contact.cv} target="_blank" rel="noopener" className="foot-link">
+                    Descargar CV
+                  </a>
+                </li>
+                <li>
+                  <a href="#top" className="foot-link">
+                    Volver arriba <ArrowUp className="size-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
 
-        <footer className="mt-8 flex text-sm flex-col gap-3 border-t border-line pt-6 text-paper-faint sm:flex-row sm:justify-between">
-          <p>© {year} Fabrizio León. Todos los derechos reservados.</p>
-          <a href="#top" className="hover:text-paper">Volver arriba</a>
+          <div className="mt-16 md:mt-24" aria-hidden="true">
+            <span ref={word} className="display inline-block whitespace-nowrap text-[12vw] leading-[0.8] tracking-[-0.045em] text-paper">
+              {closing.wordmark}
+            </span>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-paper-faint sm:flex-row sm:justify-between">
+            <p>© {year} Fabrizio León. Todos los derechos reservados.</p>
+            <p>{site.city}</p>
+          </div>
         </footer>
       </div>
     </section>

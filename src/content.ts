@@ -1,15 +1,16 @@
-// Todo el texto del sitio vive aquí. Cambiar la marca = editar este archivo.
+// Todo el texto del sitio vive aquí. Los datos salen del CV de Fabrizio y de sus certificados.
 
 export const site = {
   name: 'Fabrizio León',
-  role: 'Full-Stack Developer',
+  role: 'Desarrollador full-stack',
   // En Vercel se usa el dominio de producción automáticamente; NEXT_PUBLIC_SITE_URL lo sobrescribe.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000'),
   description:
-    'Portafolio de Fabrizio León, estudiante de Ingeniería de Sistemas (UTP, Lima). Webs con Next.js, APIs con FastAPI y Spring Boot, pipelines de datos con Spark. Todo publicado en producción.',
-  location: { city: 'Lima, Perú', coords: '12.05°S 77.04°W', tz: 'America/Lima' },
+    'Fabrizio León, desarrollador full-stack en Lima. Estudiante de Ingeniería de Sistemas e Informática en la UTP. Proyectos con Next.js, FastAPI, Supabase y Python.',
+  city: 'Lima, Perú',
+  tz: 'America/Lima',
 };
 
 export const contact = {
@@ -27,112 +28,33 @@ export const contact = {
 export const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappMessage)}`;
 
 export const nav = [
-  { id: 'trayectoria', label: 'Trayectoria' },
   { id: 'proyectos', label: 'Proyectos' },
-  { id: 'stack', label: 'Stack' },
+  { id: 'trayectoria', label: 'Trayectoria' },
+  { id: 'habilidades', label: 'Habilidades' },
+  { id: 'certificados', label: 'Certificados' },
   { id: 'contacto', label: 'Contacto' },
 ];
 
 export const hero = {
-  status: 'Disponible para prácticas y proyectos freelance',
-  // La palabra entre * va en serif itálica.
-  titleA: 'Del dato crudo',
-  titleB: 'a la web en',
-  titleWord: 'producción',
-  sub: 'Soy Fabrizio, estudiante de Ingeniería de Sistemas en la UTP. Construyo sitios con Next.js, APIs con FastAPI y Spring Boot, y pipelines de datos con Spark. Y los publico: cada proyecto de esta página tiene un enlace que funciona.',
-  ctaPrimary: 'Escríbeme por WhatsApp',
-  ctaSecondary: 'Ver proyectos',
+  status: 'Busco empleo o prácticas como desarrollador full-stack',
+  name: 'Fabrizio León',
+  role: 'Desarrollador full-stack',
+  sub: 'Estudio Ingeniería de Sistemas e Informática en la UTP. Hago aplicaciones web completas: la interfaz, la API y la base de datos, y las dejo publicadas.',
+  ctaPrimary: 'Escribirme por WhatsApp',
+  ctaSecondary: 'Descargar CV',
 };
 
 export const about = {
-  eyebrow: 'Sobre mí',
-  title: 'Full-stack, con hábitos de',
-  titleWord: 'soporte',
+  title: 'Sobre mí',
   body: [
-    'Empecé Ingeniería de Sistemas e Informática en 2021. Desde entonces he pasado por casi todas las capas: interfaces con animación, APIs con roles y JWT, bases de datos en Supabase y MongoDB, y limpieza de datos a escala con Spark.',
-    'Lo que me diferencia es la mentalidad de soporte TI: pienso en qué pasa cuando algo falla. Por eso mis sitios salen con cabeceras de seguridad, validación con Zod, límites de uso y un script que revisa todo antes de publicar.',
+    'Soy de Lima y estoy en Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú desde 2021.',
+    'Donde más cómodo me siento es en el desarrollo full-stack: armo el frontend con React y Next.js, el backend con FastAPI o Supabase, y me encargo de publicarlo. En mi tesis trabajé con datos de un hospital usando pandas y Spark, así que también puedo desempeñarme como analista de datos.',
+    'Además busco oportunidades en soporte TI. Tengo certificados de Cisco en defensa de redes y seguridad de endpoints, y en mis proyectos aplico medidas de seguridad web: cabeceras CSP y HSTS, validación de datos y límites de uso.',
   ],
-  facts: [
-    { k: 'Base', v: 'Lima, Perú (UTC−5)' },
-    { k: 'Estudio', v: 'Ing. de Sistemas e Informática · UTP' },
-    { k: 'Rol', v: 'Full-Stack Developer · Soporte TI' },
-    { k: 'Enfoque', v: 'Web, datos y seguridad' },
-  ],
-};
-
-// Comandos de la terminal interactiva.
-export const terminal = {
-  prompt: 'fabrizio@lima:~$',
-  hint: 'Escribe un comando o toca uno:',
-  commands: {
-    whoami: ['Fabrizio León — estudiante de Ing. de Sistemas (UTP) · full-stack · soporte TI'],
-    stack: [
-      'lenguajes  → Python · JavaScript · TypeScript · Java · SQL',
-      'frontend   → React · Next.js · Tailwind · Framer Motion · GSAP',
-      'backend    → FastAPI · Spring Boot · REST · JWT',
-      'datos      → PostgreSQL/Supabase · MongoDB · pandas · Spark',
-    ],
-    proyectos: [
-      'utp-ia ............ asistente académico con Gemini + Telegram',
-      'puchismo .......... comunidad de fútbol · quiniela · recompensas',
-      'peru-conchuela .... sitio corporativo endurecido (CSP, HSTS)',
-      'centinela-sismico . +80k sismos del USGS con Spark + MongoDB',
-    ],
-    contacto: ['whatsapp → +51 953 148 729', 'linkedin → in/fabrizioleonp', 'github   → FabrizeOo'],
-    seguridad: ['OWASP Top 10 · CSP · HSTS · validación con Zod · rate limiting · auditoría pre-deploy'],
-    ayuda: ['comandos: whoami · stack · proyectos · seguridad · contacto · clear'],
-  } as Record<string, string[]>,
-  boot: ['whoami', 'stack'],
-};
-
-// La línea que se dibuja sola al hacer scroll. Cada paso es un "commit".
-export const timeline = {
-  eyebrow: 'Trayectoria',
-  title: 'Cinco años,',
-  titleWord: 'un solo branch',
-  steps: [
-    {
-      date: '2021',
-      hash: 'a1f03c2',
-      title: 'init: Ingeniería de Sistemas',
-      body: 'Ingreso a Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú.',
-      tags: ['UTP', 'Sistemas', 'Informática'],
-    },
-    {
-      date: 'Abr – Jul 2025',
-      hash: '4be81d9',
-      title: 'feat: HomeRescue',
-      body: 'Plataforma que conecta personas con proveedores del hogar. Registro con roles y flujo completo de solicitudes.',
-      tags: ['Roles', 'Auth', 'CRUD'],
-    },
-    {
-      date: 'Ago – Dic 2025',
-      hash: '7c2e9a0',
-      title: 'research: Big Data en un hospital',
-      body: 'Tesis aplicada. Migré datos de sistemas antiguos (DBF/SISMED) de 252k a 163k registros útiles, con consultas en menos de 10 s.',
-      tags: ['pandas', 'Spark', 'Streamlit'],
-    },
-    {
-      date: 'Abr – Jul 2026',
-      hash: 'e05f7b1',
-      title: 'feat: UTP IA + Portal Académico',
-      body: 'Asistente con Gemini API y FastAPI, conectado a Telegram, con panel de métricas y acceso por roles (JWT).',
-      tags: ['Gemini', 'FastAPI', 'JWT'],
-    },
-    {
-      date: '2026',
-      hash: '9d41c63',
-      title: 'deploy: Puchismo y Perú Conchuela',
-      body: 'Dos sitios reales en producción: una comunidad de fútbol con Supabase y una web corporativa con CSP, HSTS y auditoría automática.',
-      tags: ['Next.js', 'Supabase', 'OWASP'],
-    },
-    {
-      date: 'Nov 2026',
-      hash: 'HEAD',
-      title: 'feat: arquitectura hexagonal + NoSQL',
-      body: 'Centinela Sísmico, LootRadar y Monitor Cripto: Spring Boot hexagonal, MongoDB Atlas y eventos en tiempo real (SSE).',
-      tags: ['Spring Boot', 'MongoDB', 'SSE'],
-    },
+  looking: [
+    { role: 'Desarrollador full-stack', note: 'Mi objetivo principal' },
+    { role: 'Analista de datos', note: 'Python, SQL, pandas y Spark' },
+    { role: 'Soporte TI', note: 'Redes y seguridad de endpoints' },
   ],
 };
 
@@ -142,32 +64,36 @@ export type Project = {
   kind: string;
   year: string;
   summary: string;
-  proof: string;
+  did: string[];
   stack: string[];
   image: string;
   imageAlt: string;
   live?: string;
+  liveLabel?: string;
   repo?: string;
 };
 
 export const projectsIntro = {
-  eyebrow: 'Proyectos en producción',
-  title: 'Cosas que puedes',
-  titleWord: 'abrir',
-  sub: 'Capturas tomadas de los sitios publicados. Cada tarjeta enlaza a la demo y al código.',
+  title: 'Proyectos',
+  sub: 'Cuatro proyectos publicados. Cada uno tiene su enlace y su código en GitHub.',
 };
 
 export const projects: Project[] = [
   {
     slug: 'utp-ia',
     title: 'UTP IA',
-    kind: 'Asistente académico con IA',
+    kind: 'Asistente académico',
     year: '2026',
-    summary: 'Responde dudas de estudiantes, docentes y administradores sobre horarios, notas y trámites, usando información oficial de la UTP.',
-    proof: 'Gemini API + FastAPI, bot de Telegram, panel con Chart.js y acceso por roles con JWT.',
-    stack: ['Python', 'FastAPI', 'Gemini', 'JWT', 'Chart.js', 'Railway'],
+    summary: 'Asistente virtual para estudiantes, docentes y administradores de la UTP. Responde dudas sobre horarios, notas y trámites con información oficial de la universidad.',
+    did: [
+      'Creé el asistente con la API de Gemini y un backend en Python con FastAPI.',
+      'Lo conecté a Telegram para que se pueda consultar desde el celular.',
+      'Armé un panel de administración con Chart.js que muestra cuántas consultas llegan y sobre qué temas.',
+      'Protegí el acceso con inicio de sesión por roles (JWT) y límites de uso.',
+    ],
+    stack: ['Python', 'FastAPI', 'Gemini API', 'JWT', 'Chart.js', 'Vercel', 'Railway'],
     image: '/projects/utp-ia.png',
-    imageAlt: 'Pantalla de acceso de UTP IA, asistente académico inteligente.',
+    imageAlt: 'Pantalla de inicio de sesión de UTP IA.',
     live: 'https://utpbot-academic-assistant.vercel.app',
     repo: 'https://github.com/FabrizeOo/utpbot-academic-assistant',
   },
@@ -176,148 +102,125 @@ export const projects: Project[] = [
     title: 'Puchismo',
     kind: 'Comunidad de fútbol',
     year: '2026',
-    summary: 'Partidos del día en horario de Lima, tablas de posiciones, quinielas con puntos, ranking y tienda de recompensas.',
-    proof: 'Next.js + TypeScript, datos de football-data.org, Supabase, validación con Zod y dominio propio.',
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'Zod', 'Framer Motion'],
+    summary: 'Sitio de una comunidad futbolera: partidos del día, tablas de las ligas, quinielas con puntos y una tienda donde se canjean recompensas.',
+    did: [
+      'Lo desarrollé con Next.js, React, TypeScript y Tailwind CSS, adaptado a celular.',
+      'Muestro los partidos en horario de Lima y las tablas de posiciones con datos de football-data.org.',
+      'Implementé la quiniela, el ranking de puntos y la tienda de recompensas sobre Supabase.',
+      'Validé los datos con Zod, puse límites de uso y lo publiqué con dominio propio.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Framer Motion'],
     image: '/projects/puchismo.png',
-    imageAlt: 'Portada de Puchismo: comunidad de fútbol con partidos, quiniela y recompensas.',
+    imageAlt: 'Portada de Puchismo con los partidos del día.',
     live: 'https://www.puchismo.com',
+    liveLabel: 'puchismo.com',
     repo: 'https://github.com/FabrizeOo/puchismo',
   },
   {
     slug: 'conchuela',
     title: 'Perú Conchuela',
-    kind: 'Sitio corporativo',
+    kind: 'Sitio de empresa',
     year: '2026',
-    summary: 'Página institucional rápida y atractiva para una concesión minera no metálica.',
-    proof: 'Animaciones con GSAP, CSP y HSTS, formulario protegido contra bots y un script de auditoría antes de cada deploy.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'OWASP'],
+    summary: 'Página institucional de una empresa. La idea era que cargara rápido, se viera bien y fuera segura para quien la visita.',
+    did: [
+      'La hice con HTML, CSS y JavaScript, con animaciones en GSAP.',
+      'Configuré cabeceras de seguridad (CSP y HSTS) siguiendo OWASP para bloquear scripts externos y ataques como XSS.',
+      'Protegí el formulario de contacto contra bots y datos maliciosos.',
+      'Escribí un script que revisa la seguridad del sitio antes de cada publicación.',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'OWASP', 'Vercel'],
     image: '/projects/conchuela.png',
-    imageAlt: 'Portada del sitio de Perú Conchuela con una pila de conchuela natural.',
+    imageAlt: 'Portada del sitio de Perú Conchuela.',
     live: 'https://per-conchuela.vercel.app',
     repo: 'https://github.com/FabrizeOo/per-conchuela',
   },
   {
-    slug: 'pnp',
-    title: 'Dashboard PNP',
-    kind: 'Analítica de datos públicos',
-    year: '2026',
-    summary: 'Análisis de 7,3 millones de denuncias policiales del Perú (2018–2026) con filtros por año, región, distrito y tipo de hecho.',
-    proof: 'PostgreSQL con funciones PL/pgSQL, ETL en Python y gráficos interactivos.',
-    stack: ['PostgreSQL', 'PL/pgSQL', 'Python', 'Chart.js'],
-    image: '/projects/negocios.png',
-    imageAlt: 'Dashboard de análisis de denuncias policiales con KPIs y gráficos temporales.',
-    live: 'https://bd-negocios.vercel.app',
-    repo: 'https://github.com/FabrizeOo/BD_Negocios',
-  },
-  {
-    slug: 'lootradar',
-    title: 'LootRadar',
-    kind: 'Ofertas de videojuegos en vivo',
-    year: '2026',
-    summary: 'Radar de ofertas de PC que consume la API de CheapShark, con estadísticas y comentarios de la comunidad en tiempo real.',
-    proof: 'Spring Boot con arquitectura hexagonal, MongoDB con aggregation pipelines y Server-Sent Events.',
-    stack: ['Java 21', 'Spring Boot', 'MongoDB', 'SSE', 'Docker'],
-    image: '/projects/radar.png',
-    imageAlt: 'LootRadar mostrando ofertas destacadas de videojuegos y estadísticas.',
-    live: 'https://radar-ofertas-juegos-frontend.vercel.app',
-    repo: 'https://github.com/FabrizeOo/radar-ofertas-juegos',
-  },
-  {
     slug: 'kajiko',
     title: 'Kajiko Bang',
-    kind: 'Portafolio para un diseñador',
+    kind: 'Portafolio de un diseñador',
     year: '2026',
-    summary: 'Sitio para un diseñador gráfico peruano que trabaja con artistas, streamers y marcas.',
-    proof: 'React + TypeScript con dirección de arte propia y tipografía display.',
+    summary: 'Portafolio para un diseñador gráfico peruano que trabaja con artistas, streamers y marcas.',
+    did: ['Lo construí con React, TypeScript y Vite, y lo publiqué en Vercel.'],
     stack: ['React', 'TypeScript', 'Vite', 'CSS'],
     image: '/projects/kajikobang.png',
-    imageAlt: 'Portada del portafolio de Kajiko Bang con tipografía roja sobre una calle nocturna.',
+    imageAlt: 'Portada del portafolio de Kajiko Bang.',
     live: 'https://kajikobangdesigner.vercel.app',
     repo: 'https://github.com/FabrizeOo/kajikobangdesigner',
   },
 ];
 
-// Más proyectos en GitHub (sin captura).
-export const moreProjects = [
-  {
-    title: 'Centinela Sísmico',
-    body: 'Arquitectura Medallion sobre +80.000 sismos reales del USGS: limpieza con PySpark, energía en toneladas de TNT e índice de severidad.',
-    stack: ['PySpark', 'MongoDB Atlas', 'Spring Boot'],
-    repo: 'https://github.com/FabrizeOo/centinela-sismico-spark',
-  },
-  {
-    title: 'Monitor Cripto & Foro',
-    body: '1.500 criptomonedas con snapshots cada 90 s desde CoinPaprika y un foro en tiempo real.',
-    stack: ['Java 21', 'MongoDB', 'SSE'],
-    repo: 'https://github.com/FabrizeOo/monitor-cripto-foro',
-  },
-  {
-    title: 'InvenPro',
-    body: 'Gestión de inventarios en arquitectura de N capas, con automatizaciones en n8n.',
-    stack: ['Angular 17', '.NET 9', 'Supabase', 'n8n'],
-    repo: 'https://github.com/FabrizeOo/inventory-system',
-  },
-  {
-    title: 'Asistencia facial',
-    body: 'Control de asistencia por reconocimiento facial: cliente JavaFX + OpenCV y microservicio de IA en FastAPI.',
-    stack: ['JavaFX', 'FastAPI', 'FaceNet'],
-    repo: 'https://github.com/FabrizeOo/asistencia-reconocimiento-facial',
-  },
-  {
-    title: 'FarmaSystem',
-    body: 'Inventario de escritorio para farmacias con exportación a Excel y PDF y contraseñas con bcrypt.',
-    stack: ['Java Swing', 'SQLite', 'Apache POI'],
-    repo: 'https://github.com/FabrizeOo/farmacia-inventario',
-  },
-  {
-    title: 'Flores Amarillas',
-    body: 'Experiencia interactiva en Canvas a 60 FPS: un girasol con espiral de Fibonacci y enlaces personalizados.',
-    stack: ['Canvas', 'JavaScript', 'CSS'],
-    repo: 'https://github.com/FabrizeOo/f-amarillas',
-    live: 'https://f-amarillas-ten.vercel.app',
-  },
-];
-
-export const stack = {
-  eyebrow: 'Stack',
-  title: 'Herramientas que ya',
-  titleWord: 'desplegué',
-  groups: [
-    { name: 'Lenguajes', items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'SQL'] },
-    { name: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'Chart.js', 'Angular'] },
-    { name: 'Backend', items: ['FastAPI', 'Spring Boot', 'REST APIs', '.NET', 'Server-Sent Events'] },
-    { name: 'Datos', items: ['PostgreSQL', 'Supabase', 'MongoDB', 'pandas', 'Apache Spark', 'Streamlit', 'ETL'] },
-    { name: 'IA y seguridad', items: ['Gemini API', 'JWT', 'OWASP', 'CSP / HSTS', 'Zod', 'Rate limiting'] },
-    { name: 'Despliegue', items: ['Vercel', 'Railway', 'Docker', 'Git / GitHub', 'n8n'] },
+// La línea que se dibuja al hacer scroll.
+export const timeline = {
+  title: 'Trayectoria',
+  steps: [
+    {
+      date: '2021',
+      title: 'Ingreso a la UTP',
+      body: 'Empiezo Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú.',
+      tags: ['UTP'],
+    },
+    {
+      date: 'Abr – Jul 2025',
+      title: 'HomeRescue',
+      body: 'Plataforma que conecta personas con proveedores de servicios del hogar. Hice el registro de usuarios y proveedores con roles, y el flujo para pedir y atender un servicio.',
+      tags: ['Roles', 'Autenticación'],
+    },
+    {
+      date: 'Ago – Dic 2025',
+      title: 'Tesis: Big Data en un hospital',
+      body: 'Migré y limpié datos de sistemas antiguos (DBF/SISMED): de 252 mil a 163 mil registros útiles, y logré consultas en menos de 10 segundos.',
+      tags: ['pandas', 'Spark', 'Streamlit'],
+    },
+    {
+      date: 'Abr – Jul 2026',
+      title: 'UTP IA y Portal Académico',
+      body: 'Un asistente con IA conectado a Telegram y un portal donde docentes y alumnos gestionan su actividad, cada uno con sus permisos.',
+      tags: ['FastAPI', 'Gemini API', 'JWT'],
+    },
+    {
+      date: '2026',
+      title: 'Puchismo y Perú Conchuela',
+      body: 'Dos sitios publicados: una comunidad de fútbol con dominio propio y la web de una empresa.',
+      tags: ['Next.js', 'Supabase', 'Seguridad web'],
+    },
   ],
-  numbers: [
-    { value: '252k → 163k', label: 'registros limpiados en la tesis' },
-    { value: '< 10 s', label: 'por consulta sobre el histórico' },
-    { value: '80.000+', label: 'sismos del USGS procesados con Spark' },
-    { value: '7,3 M', label: 'denuncias analizadas en el dashboard PNP' },
+};
+
+export const skills = {
+  title: 'Habilidades',
+  groups: [
+    { name: 'Lenguajes', items: ['Python', 'JavaScript', 'TypeScript', 'SQL'], where: 'Todos los proyectos' },
+    { name: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Chart.js', 'HTML y CSS'], where: 'Puchismo, Kajiko Bang, Perú Conchuela' },
+    { name: 'Backend y datos', items: ['FastAPI', 'REST APIs', 'PostgreSQL / Supabase', 'pandas', 'Apache Spark', 'Streamlit', 'ETL'], where: 'UTP IA, Puchismo, tesis' },
+    { name: 'IA, seguridad y despliegue', items: ['Gemini API', 'JWT', 'OWASP', 'Vercel', 'Railway', 'Git y GitHub'], where: 'UTP IA, Perú Conchuela' },
   ],
 };
 
 export const education = {
-  eyebrow: 'Formación',
   school: 'Universidad Tecnológica del Perú',
   degree: 'Ingeniería de Sistemas e Informática',
-  period: '2021 – Actualidad',
-  certs: [
-    { org: 'Fundación Romero – UPC', name: 'Design Thinking' },
-    { org: 'Fundación Romero – UPC', name: 'Fundamentos de UX' },
-    { org: 'Fundación Romero – UPC', name: 'Diseño y Experiencia de Usuario' },
-    { org: 'Fundación Romero – UPC', name: 'Gestión ágil de proyectos (Scrum)' },
-    { org: 'Santander Open Academy', name: 'Internet de las Cosas' },
-    { org: 'freeCodeCamp', name: 'JavaScript' },
+  period: '2021 – actualidad',
+};
+
+export const certificates = {
+  title: 'Certificados',
+  items: [
+    { name: 'Google Cloud Engineering Certificate', org: 'Google Cloud Skills Boost', note: 'Computación y almacenamiento en la nube' },
+    { name: 'Network Defense', org: 'Cisco Networking Academy' },
+    { name: 'Endpoint Security', org: 'Cisco Networking Academy' },
+    { name: 'JavaScript', org: 'freeCodeCamp' },
+    { name: 'Getting Started with Artificial Intelligence', org: 'IBM' },
+    { name: 'Project Management Fundamentals', org: 'IBM' },
+    { name: 'Gestión ágil de proyectos (Scrum)', org: 'Fundación Romero – UPC' },
+    { name: 'Design Thinking', org: 'Fundación Romero – UPC' },
+    { name: 'Fundamentos de UX', org: 'Fundación Romero – UPC' },
+    { name: 'Diseño y Experiencia de Usuario', org: 'Fundación Romero – UPC' },
+    { name: 'Internet de las Cosas', org: 'Santander Open Academy' },
   ],
 };
 
 export const closing = {
-  eyebrow: 'Contacto',
-  title: '¿Construimos',
-  titleWord: 'algo?',
-  sub: 'Respondo más rápido por WhatsApp. Si prefieres algo formal, LinkedIn o correo.',
+  title: 'Contacto',
+  sub: 'Si tienes una vacante o un proyecto, escríbeme. Por WhatsApp respondo más rápido; también estoy en LinkedIn y por correo.',
   wordmark: 'FABRIZIO LEÓN',
 };

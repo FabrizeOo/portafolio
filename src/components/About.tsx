@@ -1,35 +1,42 @@
-import { about } from '@/content';
-import Terminal from './Terminal';
+import { about, education } from '@/content';
 
 export default function About() {
   return (
-    <section id="sobre-mi" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40" aria-labelledby="about-title">
+    <section id="sobre-mi" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-36" aria-labelledby="about-title">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
-          <p className="eyebrow" data-reveal>
-            {about.eyebrow}
-          </p>
-          <h2 id="about-title" className="section-title mt-5" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
-            {about.title} <span className="serif-word text-accent">{about.titleWord}</span>
-          </h2>
-          <div className="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-paper-dim">
+        <h2 id="about-title" className="section-title lg:col-span-4" data-reveal>
+          {about.title}
+        </h2>
+        <div className="lg:col-span-8">
+          <div className="max-w-[62ch] space-y-5 text-[1.1rem] leading-relaxed text-paper-dim md:text-[1.2rem]">
             {about.body.map((p, i) => (
-              <p key={i} data-reveal style={{ '--i': i + 2 } as React.CSSProperties}>
+              <p key={i} data-reveal className={i === 0 ? 'text-paper' : undefined}>
                 {p}
               </p>
             ))}
           </div>
-          <dl className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-2">
-            {about.facts.map((f, i) => (
-              <div key={f.k} className="bg-ink px-5 py-4" data-reveal style={{ '--i': i + 3 } as React.CSSProperties}>
-                <dt className="hud text-paper-faint">{f.k}</dt>
-                <dd className="mt-1 text-paper">{f.v}</dd>
+
+          <div className="mt-14 grid gap-10 md:grid-cols-2">
+            <div data-reveal>
+              <h3 className="text-sm font-medium text-paper-faint">Puestos que busco</h3>
+              <ol className="mt-4 divide-y divide-line border-y border-line">
+                {about.looking.map((l, i) => (
+                  <li key={l.role} className="flex items-baseline justify-between gap-4 py-4">
+                    <span className={`font-display text-lg font-semibold tracking-[-0.02em] ${i === 0 ? 'text-accent' : 'text-paper'}`}>{l.role}</span>
+                    <span className="text-right text-sm text-paper-faint">{l.note}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div data-reveal>
+              <h3 className="text-sm font-medium text-paper-faint">Estudios</h3>
+              <div className="mt-4 border-y border-line py-4">
+                <p className="font-display text-lg font-semibold tracking-[-0.02em]">{education.degree}</p>
+                <p className="mt-1 text-paper-dim">{education.school}</p>
+                <p className="mt-3 text-sm text-paper-faint">{education.period}</p>
               </div>
-            ))}
-          </dl>
-        </div>
-        <div className="lg:col-span-6 lg:pt-12" data-reveal style={{ '--i': 2 } as React.CSSProperties}>
-          <Terminal />
+            </div>
+          </div>
         </div>
       </div>
     </section>

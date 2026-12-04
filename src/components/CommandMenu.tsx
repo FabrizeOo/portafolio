@@ -74,7 +74,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
         </Command.Group>
 
         <Command.Group heading="Secciones" className={group}>
-          {[{ id: 'top', label: 'Inicio' }, { id: 'sobre-mi', label: 'Sobre mí' }, ...nav, { id: 'formacion', label: 'Formación' }].map(
+          {[{ id: 'top', label: 'Inicio' }, { id: 'sobre-mi', label: 'Sobre mí' }, ...nav].map(
             (n) => (
               <Command.Item key={n.id} className={item} value={`ir a ${n.label}`} onSelect={() => run(() => scrollToTarget(`#${n.id}`))}>
                 <ArrowRight className="size-4" aria-hidden="true" /> {n.label}
@@ -83,7 +83,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
           )}
         </Command.Group>
 
-        <Command.Group heading="Demos en vivo" className={group}>
+        <Command.Group heading="Proyectos" className={group}>
           {projects
             .filter((p) => p.live)
             .map((p) => (

@@ -1,5 +1,5 @@
 'use client';
-// Cierre: llamada a la acción, canales de contacto y un wordmark que ocupa exactamente el ancho.
+// Contacto: canales directos y el nombre a todo el ancho como cierre.
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Copy, FileDown, Mail } from 'lucide-react';
 import { toast } from 'sonner';
@@ -55,12 +55,9 @@ export default function Contact({ year }: { year: number }) {
 
       <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-28 md:px-10 md:pt-40">
         <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow" data-reveal>
-              {closing.eyebrow}
-            </p>
-            <h2 id="contact-title" className="display mt-5 text-[clamp(3rem,8vw,7.5rem)]" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
-              {closing.title} <span className="serif-word text-accent">{closing.titleWord}</span>
+          <div className="min-w-0 lg:col-span-7">
+            <h2 id="contact-title" className="display text-[clamp(3rem,8vw,7.5rem)]" data-reveal>
+              {closing.title}
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper-dim" data-reveal style={{ '--i': 2 } as React.CSSProperties}>
               {closing.sub}
@@ -77,12 +74,12 @@ export default function Contact({ year }: { year: number }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:pt-10">
+          <div className="min-w-0 lg:col-span-5 lg:pt-10">
             <ul className="card divide-y divide-line overflow-hidden !rounded-[24px] !bg-ink/70 backdrop-blur-md" data-reveal style={{ '--i': 2 } as React.CSSProperties}>
               <li className="flex items-center gap-4 p-5">
                 <Mail className="size-5 shrink-0 text-paper-faint" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <p className="hud text-paper-faint">Correo</p>
+                  <p className="text-sm text-paper-faint">Correo</p>
                   <a href={`mailto:${contact.email}`} className="mt-1 block truncate text-paper hover:text-accent">
                     {contact.email}
                   </a>
@@ -101,7 +98,7 @@ export default function Contact({ year }: { year: number }) {
                   <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 p-5 transition-colors hover:bg-paper/[0.03]">
                     <Icon className="size-5 shrink-0 text-paper-faint group-hover:text-accent" />
                     <div className="min-w-0 flex-1">
-                      <p className="hud text-paper-faint">{label}</p>
+                      <p className="text-sm text-paper-faint">{label}</p>
                       <p className="mt-1 truncate text-paper">{value}</p>
                     </div>
                     <ArrowUpRight className="size-5 shrink-0 text-paper-faint transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true" />
@@ -118,9 +115,9 @@ export default function Contact({ year }: { year: number }) {
           </span>
         </div>
 
-        <footer className="hud mt-8 flex flex-col gap-3 border-t border-line pt-6 text-paper-faint sm:flex-row sm:justify-between">
+        <footer className="mt-8 flex text-sm flex-col gap-3 border-t border-line pt-6 text-paper-faint sm:flex-row sm:justify-between">
           <p>© {year} Fabrizio León · Lima, Perú</p>
-          <p>Hecho con Next.js, WebGL y un solo bucle de scroll · Publicado en Vercel</p>
+          <a href="#top" className="hover:text-paper">Volver arriba</a>
         </footer>
       </div>
     </section>

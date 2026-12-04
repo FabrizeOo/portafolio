@@ -4,18 +4,19 @@ Portafolio personal de **Fabrizio León**, estudiante de Ingeniería de Sistemas
 
 ## Qué tiene
 
-- **Hero con WebGL2**: curvas de nivel animadas (un mapa topográfico) que se elevan bajo el puntero. Se pausa fuera de pantalla y respeta `prefers-reduced-motion`.
-- **Trayectoria como git-graph**: al hacer scroll, una rama se dibuja sola de 2021 a 2026, enciende cada commit y abre ramas de feature que vuelven a fusionarse. Horizontal en escritorio, vertical en móvil.
-- **Carrusel de proyectos fijado**: el scroll vertical desliza capturas reales de los sitios publicados, con enlace a la demo y al código.
-- **Terminal interactiva**: escribe `whoami`, `stack`, `proyectos`, `seguridad` o `contacto` (con historial ↑↓ y autocompletado con Tab).
-- **Paleta de comandos** con `⌘K` / `Ctrl+K` (cmdk): navegar, abrir WhatsApp, copiar el correo, descargar el CV.
-- **Datos reales de GitHub**: lenguajes por bytes y últimos pushes, leídos de la API y regenerados una vez al día (`'use cache'` + `cacheLife('days')`), con una instantánea de respaldo si la API falla.
+- **Inicio** con nombre, puesto que busco, botón de WhatsApp y descarga del CV. El fondo son curvas de nivel en WebGL2 que se pausan fuera de pantalla.
+- **Sobre mí**: qué hago, qué puestos busco (full-stack, analista de datos, soporte TI) y estudios.
+- **Proyectos**: cuatro sitios publicados con qué es, qué hice, stack y enlaces al sitio y al código. La captura se abre como una ventana al hacer scroll.
+- **Trayectoria** de 2021 a 2026, que se dibuja al hacer scroll.
+- **Habilidades** agrupadas, con el proyecto donde usé cada grupo.
+- **Certificados** (Google Cloud, Cisco, IBM, freeCodeCamp y otros).
+- **Paleta de comandos** con `⌘K` / `Ctrl+K`: navegar, abrir WhatsApp, copiar el correo, descargar el CV.
 - **Seguridad**: CSP, HSTS, `X-Frame-Options`, `Permissions-Policy` y más en `next.config.ts`.
-- **Accesibilidad**: auditado con axe-core (WCAG 2.2 AA) en escritorio y móvil, navegación por teclado, enlace "Saltar al contenido".
+- **Accesibilidad**: revisado con axe-core en escritorio y móvil, navegación por teclado y `prefers-reduced-motion` en todas las animaciones.
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · Lenis · cmdk · Sonner · lucide-react · WebGL2 · Playwright + axe-core
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Lenis · cmdk · Sonner · lucide-react · WebGL2 · Playwright + axe-core
 
 ## Desarrollo
 
@@ -24,11 +25,11 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:3000. En desarrollo se usa la instantánea de GitHub para no gastar el límite de la API; usa `GITHUB_LIVE=1 npm run dev` para datos en vivo.
+Abre http://localhost:3000.
 
 ## Editar el contenido
 
-Todo el texto (proyectos, trayectoria, stack, contacto) está en [`src/content.ts`](src/content.ts). La paleta y las fuentes están en el bloque `@theme` de [`src/app/globals.css`](src/app/globals.css).
+Todo el texto (proyectos, trayectoria, habilidades, certificados, contacto) está en [`src/content.ts`](src/content.ts). La paleta y las fuentes están en el bloque `@theme` de [`src/app/globals.css`](src/app/globals.css).
 
 Para actualizar las capturas de los proyectos:
 
@@ -46,4 +47,4 @@ node scripts/a11y.mjs http://localhost:3000
 ## Despliegue en Vercel
 
 1. Importa este repositorio en https://vercel.com/new (detecta Next.js solo, sin configuración).
-2. Opcional: añade la variable `GITHUB_TOKEN` (un token sin permisos especiales) para subir el límite de la API de GitHub, y `NEXT_PUBLIC_SITE_URL` si usas un dominio propio.
+2. Opcional: añade `NEXT_PUBLIC_SITE_URL` si usas un dominio propio.

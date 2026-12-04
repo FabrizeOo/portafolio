@@ -5,12 +5,7 @@ const sites = {
   'utp-ia': 'https://utpbot-academic-assistant.vercel.app',
   puchismo: 'https://www.puchismo.com',
   conchuela: 'https://per-conchuela.vercel.app',
-  centinela: 'https://centinela-sismico-spark.vercel.app',
-  radar: 'https://radar-ofertas-juegos-frontend.vercel.app',
-  cripto: 'https://monitor-cripto-foro.vercel.app',
   kajikobang: 'https://kajikobangdesigner.vercel.app',
-  negocios: 'https://bd-negocios.vercel.app',
-  amarillas: 'https://f-amarillas-ten.vercel.app',
 };
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark' });

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Geist, JetBrains_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { contact, site } from '@/content';
 import './globals.css';
@@ -7,20 +7,13 @@ import './globals.css';
 const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], display: 'swap' });
 const geist = Geist({ variable: '--font-geist', subsets: ['latin'], display: 'swap' });
 const jetbrains = JetBrains_Mono({ variable: '--font-jetbrains', subsets: ['latin'], display: 'swap' });
-const instrument = Instrument_Serif({
-  variable: '--font-instrument',
-  subsets: ['latin'],
-  weight: '400',
-  style: 'italic',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} — ${site.role}`,
   description: site.description,
   authors: [{ name: site.name, url: contact.github }],
-  keywords: ['Fabrizio León', 'full-stack', 'Next.js', 'FastAPI', 'Spring Boot', 'Spark', 'Lima', 'Perú', 'portafolio'],
+  keywords: ['Fabrizio León', 'desarrollador full-stack', 'Next.js', 'FastAPI', 'Supabase', 'Python', 'analista de datos', 'soporte TI', 'Lima', 'Perú'],
   openGraph: {
     type: 'website',
     locale: 'es_PE',
@@ -53,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="es"
-      className={`${bricolage.variable} ${geist.variable} ${jetbrains.variable} ${instrument.variable} antialiased`}
+      className={`${bricolage.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

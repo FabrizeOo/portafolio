@@ -26,13 +26,13 @@ export default async function Image() {
         ))}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 24, color: '#a9a49b', letterSpacing: 4 }}>
           <div style={{ width: 12, height: 12, borderRadius: 99, background: '#ff8a3d' }} />
-          LIMA, PERÚ · FULL-STACK DEVELOPER
+          LIMA, PERÚ
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>Fabrizio León</div>
-          <div style={{ fontSize: 40, color: '#a9a49b', marginTop: 24 }}>Next.js · FastAPI · Spring Boot · Spark</div>
+          <div style={{ fontSize: 40, color: '#a9a49b', marginTop: 24 }}>Desarrollador full-stack · Next.js · FastAPI · Supabase</div>
         </div>
-        <div style={{ display: 'flex', fontSize: 26, color: '#ff8a3d' }}>Del dato crudo a la web en producción.</div>
+        <div style={{ display: 'flex', fontSize: 26, color: '#ff8a3d' }}>Ingeniería de Sistemas e Informática · UTP</div>
       </div>
     ),
     size,

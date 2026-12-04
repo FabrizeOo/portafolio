@@ -7,7 +7,7 @@ const fmt = new Intl.DateTimeFormat('es-PE', {
   minute: '2-digit',
   second: '2-digit',
   hour12: false,
-  timeZone: site.location.tz,
+  timeZone: site.tz,
 });
 
 /** Hora local de Lima, en vivo. Textura, no contenido: el lector de pantalla lee la versión estática. */

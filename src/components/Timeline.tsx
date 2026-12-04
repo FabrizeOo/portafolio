@@ -1,14 +1,13 @@
 'use client';
-// El momento de scroll de la página: un git-graph que se dibuja solo.
-// Cada tramo de la rama principal se entinta en su propia ventana de progreso; un cursor (HEAD) lo recorre,
-// las ramas de feature se abren y vuelven a fusionarse, y cada commit se enciende al llegar.
+// Trayectoria: una línea que se dibuja con el scroll. Un cursor la recorre, las ramas laterales se abren
+// y vuelven a unirse, y cada hito se enciende al llegar.
 import { useEffect, useRef, useState } from 'react';
 import { timeline } from '@/content';
 import { clamp, drive, easeOutCubic, range } from '@/lib/scroll';
 
 const N = timeline.steps.length;
 const WINDOW: [number, number] = [0.08, 0.9]; // un poco de scroll para llegar y para irse
-const YEARS = [2021, 2025, 2025, 2026, 2026, 2026];
+const YEARS = [2021, 2025, 2025, 2026, 2026];
 
 type Geo = { nodes: { x: number; y: number }[]; legs: string[]; branches: (string | null)[]; branchDots: ({ x: number; y: number } | null)[] };
 
@@ -183,18 +182,16 @@ export default function Timeline() {
   const s = timeline.steps[active];
 
   return (
-    <section ref={section} id="trayectoria" className="stage" style={{ height: '460svh' }} aria-labelledby="timeline-title">
+    <section ref={section} id="trayectoria" className="stage" style={{ height: '400svh' }} aria-labelledby="timeline-title">
       <div className="stage__pin">
         <div className="mx-auto flex h-full max-w-[1440px] flex-col px-5 pb-8 pt-24 md:px-10 md:pb-12 md:pt-28">
           <div className="flex items-end justify-between gap-6">
             <div ref={titleRef}>
-              <p className="eyebrow">{timeline.eyebrow}</p>
-              <h2 id="timeline-title" className="section-title mt-4">
-                {timeline.title} <span className="serif-word text-accent">{timeline.titleWord}</span>
+              <h2 id="timeline-title" className="section-title">
+                {timeline.title}
               </h2>
             </div>
             <div className="hidden text-right md:block" aria-hidden="true">
-              <p className="hud text-paper-faint">git log --graph</p>
               <p className="display mt-1 text-[clamp(3rem,6vw,5.5rem)] text-paper/90">
                 <span ref={yearRef} className="tabular">
                   2021
@@ -206,7 +203,7 @@ export default function Timeline() {
           {/* Versión accesible: la lista completa, sin depender del scroll */}
           <ol className="sr-only">
             {timeline.steps.map((st) => (
-              <li key={st.hash}>
+              <li key={st.title}>
                 {st.date}: {st.title}. {st.body}
               </li>
             ))}
@@ -217,11 +214,8 @@ export default function Timeline() {
             <Graph vertical className="h-full w-[62px] shrink-0 md:hidden" />
 
             <div className="flex min-w-0 flex-1 flex-col justify-center md:mt-2 md:flex-none md:justify-start" aria-hidden="true">
-              <div key={active} className="max-w-2xl animate-[rise_0.6s_var(--ease-out-expo)_both]">
-                <p className="hud flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-accent">{s.hash}</span>
-                  <span className="text-paper-faint">{s.date}</span>
-                </p>
+              <div key={active} className="max-w-2xl animate-[fade-in_0.5s_var(--ease-out-expo)_both]">
+                <p className="text-sm font-medium text-accent">{s.date}</p>
                 <h3 className="mt-3 font-display text-[clamp(1.5rem,3vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
                   {s.title}
                 </h3>
@@ -239,7 +233,7 @@ export default function Timeline() {
 
           <div ref={barsRef} className="mt-6 flex gap-1.5" aria-hidden="true">
             {timeline.steps.map((st) => (
-              <span key={st.hash} className="h-[3px] flex-1 overflow-hidden rounded-full bg-paper/10">
+              <span key={st.title} className="h-[3px] flex-1 overflow-hidden rounded-full bg-paper/10">
                 <span className="block h-full origin-left bg-accent" style={{ transform: 'scaleX(0)' }} />
               </span>
             ))}

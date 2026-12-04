@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
   description: site.description,
   authors: [{ name: site.name, url: contact.github }],
-  keywords: ['Fabrizio León', 'desarrollador full-stack', 'Next.js', 'FastAPI', 'Supabase', 'Python', 'analista de datos', 'soporte TI', 'Lima', 'Perú'],
+  keywords: ['Fabrizio León', 'desarrollador full-stack', 'Next.js', 'FastAPI', 'Spring Boot', 'Angular', 'Supabase', 'Python', 'Java', 'C#', 'Power BI', 'analista de datos', 'soporte TI', 'Lima', 'Perú'],
   openGraph: {
     type: 'website',
     locale: 'es_PE',

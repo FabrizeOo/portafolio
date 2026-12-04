@@ -116,7 +116,7 @@ export default function Contact({ year }: { year: number }) {
         </div>
 
         <footer className="mt-8 flex text-sm flex-col gap-3 border-t border-line pt-6 text-paper-faint sm:flex-row sm:justify-between">
-          <p>© {year} Fabrizio León · Lima, Perú</p>
+          <p>© {year} Fabrizio León. Todos los derechos reservados.</p>
           <a href="#top" className="hover:text-paper">Volver arriba</a>
         </footer>
       </div>

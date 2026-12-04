@@ -189,10 +189,11 @@ export const timeline = {
 export const skills = {
   title: 'Habilidades',
   groups: [
-    { name: 'Lenguajes', items: ['Python', 'JavaScript', 'TypeScript', 'SQL'], where: 'Todos los proyectos' },
-    { name: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Chart.js', 'HTML y CSS'], where: 'Puchismo, Kajiko Bang, Perú Conchuela' },
-    { name: 'Backend y datos', items: ['FastAPI', 'REST APIs', 'PostgreSQL / Supabase', 'pandas', 'Apache Spark', 'Streamlit', 'ETL'], where: 'UTP IA, Puchismo, tesis' },
-    { name: 'IA, seguridad y despliegue', items: ['Gemini API', 'JWT', 'OWASP', 'Vercel', 'Railway', 'Git y GitHub'], where: 'UTP IA, Perú Conchuela' },
+    { name: 'Lenguajes', items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C#', 'SQL'], where: 'Proyectos propios y de la universidad' },
+    { name: 'Frontend', items: ['React', 'Next.js', 'Angular', 'Tailwind CSS', 'Framer Motion', 'Chart.js', 'HTML y CSS'], where: 'Puchismo, Kajiko Bang, Perú Conchuela' },
+    { name: 'Backend', items: ['FastAPI', 'Spring Boot', 'REST APIs', 'PostgreSQL / Supabase'], where: 'UTP IA, Puchismo' },
+    { name: 'Datos', items: ['pandas', 'Apache Spark', 'Streamlit', 'Power BI', 'ETL'], where: 'Tesis de Big Data' },
+    { name: 'IA, seguridad y despliegue', items: ['Gemini API', 'JWT', 'OWASP', 'Vercel', 'Railway', 'Render', 'Git y GitHub'], where: 'UTP IA, Perú Conchuela' },
   ],
 };
 
